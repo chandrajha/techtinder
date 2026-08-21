@@ -2,29 +2,20 @@ const express = require("express");
 
 const app = express();
 
-// app.use("/hello",(req,res)=>{
-//     res.send("Hello From Server !!!")
-// })
 
 app.get("/user",(req,res)=>{
-    res.send("Fetched Api Details..")
+    // http://localhost:3000/user?userid=1234&userName=amresh
+    console.log(req.query);
+    res.send("Fetched Api Details with query..")
 })
 
-app.post("/user",(req,res)=>{
-    res.send("Fetched Api Details..Post")
+app.get("/user/:id/:name",(req,res)=>{
+    // http://localhost:3000/user/1234/amresh
+    console.log(req.params);
+    res.send("Fetched Api Details with ID..")
 })
 
-app.patch("/user",(req,res)=>{
-    res.send("Fetched Api Details..Patch")
-})
 
-app.put("/user",(req,res)=>{
-    res.send("Fetched Api Details..Put")
-})
-
-app.delete("/user",(req,res)=>{
-    res.send("Fetched Api Details..Delete")
-})
 
 app.listen(3000,()=>{
     console.log("Server is listening Successfully on Port 3000...");
